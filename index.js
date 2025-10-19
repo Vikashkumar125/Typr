@@ -15,6 +15,7 @@ getData();
 
 let para = document.querySelector("#content-to-type"),
     start = document.querySelector("#start"),
+    reset = document.querySelector("#reset"),
     minutes = document.querySelector("#minutes"),
     seconds = document.querySelector("#seconds"),
     keys = document.querySelectorAll(".key"),
@@ -28,6 +29,7 @@ let para = document.querySelector("#content-to-type"),
 document.addEventListener("keydown",keyPress);
 inputContent.addEventListener("input",inputChange);
 start.addEventListener("click", loadContent,true);
+reset.addEventListener("click", resetGame);
 
 function keyPress(event){
     let keyboardCode = event.keyCode;
@@ -100,6 +102,29 @@ function loadContent(){
     if(start.innerHTML==="Start") setNewContent();
     else if(start.innerHTML==="Resume"){startClock(seconds.innerHTML,minutes.innerHTML,start.innerHTML);start.innerHTML="Pause";}
     else if(start.innerHTML === "Pause"){pauseClock(start.innerHTML);start.innerHTML="Resume";}
+}
+
+function resetGame() {
+  clearInterval(window.timerClockID);
+  clearInterval(window.blinkingId);
+
+  // Reset timer and errors
+  minutes.innerHTML = "00";
+  seconds.innerHTML = "00";
+  errorVal.innerHTML = "0";
+  typingLetterErrors = 0;
+
+  // Reset evaluation and score
+  speedVal.innerHTML = "0";
+  scoreVal.innerHTML = "0";
+  evaluation.classList.add("hidden");
+
+  // Clear typing area
+  para.innerHTML = "";
+  inputContent.value = "";
+
+  // Reset button text and refocus
+  start.innerHTML = "Start";
 }
 
 function setNewContent(){

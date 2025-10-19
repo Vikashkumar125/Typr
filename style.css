@@ -30,6 +30,15 @@ body {
   background: linear-gradient(145deg, #1f242c, #242b34);
   box-shadow: 12px 12px 25px #1a1e25, -12px -12px 25px #2a323d;
 }
+
+.main-section .left .controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
 .main-section .left .btn {
   width: 150px;
   height: 50px;
